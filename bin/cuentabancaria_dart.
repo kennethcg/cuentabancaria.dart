@@ -1,0 +1,59 @@
+import 'dart:io';
+import '../lib/cuentabancaria_dart.dart';
+
+void main() {
+  print("=== SISTEMA BANCARIO ===");
+
+  stdout.write("Ingrese el nombre del titular: ");
+  String titular = stdin.readLineSync()!;
+
+  stdout.write("Ingrese el número de cuenta: ");
+  String numeroCuenta = stdin.readLineSync()!;
+
+  stdout.write("Ingrese el saldo inicial: ");
+  double saldoInicial =
+      double.tryParse(stdin.readLineSync()!) ?? 0.0;
+
+  CuentaBancaria cuenta =
+      CuentaBancaria(titular, numeroCuenta, saldoInicial);
+
+  int opcion;
+
+  do {
+    print("\n===== MENÚ =====");
+    print("1. Ver datos de la cuenta");
+    print("2. Depositar dinero");
+    print("3. Retirar dinero");
+    print("4. Salir");
+
+    stdout.write("Seleccione una opción: ");
+    opcion = int.tryParse(stdin.readLineSync()!) ?? 0;
+
+    switch (opcion) {
+      case 1:
+        cuenta.mostrarDatos();
+        break;
+
+      case 2:
+        stdout.write("Ingrese el monto a depositar: ");
+        double monto =
+            double.tryParse(stdin.readLineSync()!) ?? 0;
+        cuenta.depositar(monto);
+        break;
+
+      case 3:
+        stdout.write("Ingrese el monto a retirar: ");
+        double monto =
+            double.tryParse(stdin.readLineSync()!) ?? 0;
+        cuenta.retirar(monto);
+        break;
+
+      case 4:
+        print("Gracias por usar el sistema.");
+        break;
+
+      default:
+        print("Opción no válida.");
+    }
+  } while (opcion != 4);
+}
